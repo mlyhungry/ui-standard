@@ -1,0 +1,24 @@
+import { readdir, readFile } from 'node:fs/promises';
+import { resolve, extname, relative } from 'node:path';
+
+const root = resolve(process.argv[2] || process.cwd());
+const strict = process.argv.includes('--strict');
+const include = new Set(['.css','.scss','.vue','.wxss']);
+const ignored = new Set(['node_modules','.git','dist','build']);
+const files=[];
+async function walk(dir){for(const ent of await readdir(dir,{withFileTypes:true})){if(ent.isDirectory()){if(!ignored.has(ent.name))await walk(resolve(dir,ent.name));}else if(include.has(extname(ent.name)))files.push(resolve(dir,ent.name));}}
+await walk(root);
+const patterns=[
+  ['fixed-font-size',/\bfont-size\s*:\s*\d+(?:\.\d+)?px\b/g],
+  ['fixed-line-height',/\bline-height\s*:\s*(?:\d+(?:\.\d+)?px|\d+(?:\.\d+)?)\b/g],
+  ['contextual-weight',/\bfont-weight\s*:\s*(?:500|650)\b/g],
+  ['hardcoded-color',/\b(?:color|background(?:-color)?|border(?:-[\w-]+)?-color)\s*:\s*#[\da-f]{3,8}\b/gi],
+  ['fixed-control-height',/\b(?:min-height|height)\s*:\s*(?:2[4-9]|3\d|4[0-8])px\b/g],
+  ['important-override',/!important\b/g],
+];
+const totals=Object.fromEntries(patterns.map(([name])=>[name,0]));
+const violations=[];
+for(const file of files){const source=await readFile(file,'utf8');const lines=source.split(/\r?\n/);for(const [kind,re] of patterns){for(let i=0;i<lines.length;i++){if(lines[i].includes('ui-standard-exempt'))continue;for(const match of lines[i].matchAll(re)){totals[kind]++;violations.push({file:relative(root,file).replaceAll('\\','/'),line:i+1,kind,value:match[0],excerpt:lines[i].trim().slice(0,200)});}}}}
+const report={root,scannedFiles:files.length,totals,violations};
+console.log(JSON.stringify(report,null,2));
+if(strict&&violations.length)process.exitCode=1;
