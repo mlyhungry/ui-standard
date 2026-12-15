@@ -12,7 +12,11 @@ export function preferenceStorageKey(accountId = 'guest') {
   return `${PREFERENCE_KEY}:${encodeURIComponent(safe)}`;
 }
 export function loadPreference(storage, accountId) {
-  try { return { value: normalizePreference(storage.getItem(preferenceStorageKey(accountId))), storageError: false }; }
+  try {
+    const stored = storage.getItem(preferenceStorageKey(accountId));
+    const parsed = typeof stored === 'string' ? JSON.parse(stored) : stored;
+    return { value: normalizePreference(parsed), storageError: false };
+  }
   catch { return { value: { ...DEFAULT_PREFERENCE }, storageError: true }; }
 }
 export function savePreference(storage, accountId, value) {
