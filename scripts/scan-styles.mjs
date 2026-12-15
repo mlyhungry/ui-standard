@@ -4,9 +4,9 @@ import { resolve, extname, relative } from 'node:path';
 const root = resolve(process.argv[2] || process.cwd());
 const strict = process.argv.includes('--strict');
 const include = new Set(['.css','.scss','.vue','.wxss']);
-const ignored = new Set(['node_modules','.git','dist','build']);
+const ignored = new Set(['node_modules','.git','dist','build','.cloudbase-deploy','cloudfunctions','database']);
 const files=[];
-async function walk(dir){for(const ent of await readdir(dir,{withFileTypes:true})){if(ent.isDirectory()){if(!ignored.has(ent.name))await walk(resolve(dir,ent.name));}else if(include.has(extname(ent.name)))files.push(resolve(dir,ent.name));}}
+async function walk(dir){for(const ent of await readdir(dir,{withFileTypes:true})){if(ent.isDirectory()){if(!ignored.has(ent.name)&&!ent.name.startsWith('.'))await walk(resolve(dir,ent.name));}else if(include.has(extname(ent.name)))files.push(resolve(dir,ent.name));}}
 await walk(root);
 const patterns=[
   ['fixed-font-size',/\bfont-size\s*:\s*\d+(?:\.\d+)?px\b/g],
