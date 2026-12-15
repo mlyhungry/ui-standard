@@ -51,7 +51,7 @@ select{min-height:28px;border:1px solid #dce6e5;border-radius:6px;background:whi
 </div>
 <div class="row combo-buttons" id="combos"></div>
 <div class="row"><span class="preview-copy">正文预览：字号随大字版加 1px，行高按所选倍数变化。较长说明可自然换行并保持易读。</span></div>
-<div class="row"><button class="btn">主要操作</button><button class="btn secondary">次要操作</button><button class="btn" disabled>不可用</button><input class="input" placeholder="输入关键字"><input class="input" type="date"></div>
+<div class="row"><button class="btn">主要操作</button><button class="btn secondary">次要操作</button><button class="btn" disabled>不可用</button><input class="input" placeholder="输入关键字"><input class="input" type="date"><small id="control-label"></small></div>
 <div style="overflow:auto"><table class="table"><thead><tr><th>字号档位</th><th>表格行高度</th><th>说明</th></tr></thead><tbody><tr><td id="font-label"></td><td id="row-label"></td><td class="long">表格行高度根据当前字号同步调整，长内容允许自然换行。</td></tr></tbody></table></div>
 </section>
 <section class="grid" style="margin-top:12px">
@@ -76,6 +76,7 @@ function apply(){
   const control=font*2+4;
   const row=font*2+6;
   document.querySelector("#active-label").textContent=(large?"大字版":"标准版")+" · 行高 "+lineRatios[line.value];
+  document.querySelector("#control-label").textContent="控件最小高度 "+control+"px";
   document.querySelector("#font-label").textContent=font+"px";
   document.querySelector("#row-label").textContent=row+"px";
 }
