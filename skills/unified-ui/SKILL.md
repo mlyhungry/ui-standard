@@ -14,7 +14,7 @@ Use the project's pinned UI Standard version and existing app design tokens. For
 - Use the selected line-height multiplier (1.2, 1.3, or 1.5); keep longer explanations comfortably readable. Preserve justified icon, chart, print, and third-party component exceptions with a nearby `ui-standard-exempt` note.
 - Use the standard spacing and semantic state colors. Keep focus visible, errors beside fields, and long content reachable on narrow screens.
 - If the app offers display preferences, save them locally by stable account identity and apply them consistently to mounted and cached pages. Recover each invalid preference independently and keep the current session usable if storage fails.
-- Run `node scripts/scan-styles.mjs <project-root>` for an initial inventory. During migration, resolve or document violations; use `--strict` after the project is clean. Verify rendered group heights and narrow/wide layouts in the app's real component library.
+- Run `node <ui-standard-library>/scripts/scan-styles.mjs <project-root>` for an initial inventory. For a migrated legacy project, save that report as a baseline and run `--baseline <report.json> --strict` to block new violations. Verify rendered group heights and narrow/wide layouts in the app's real component library.
 - Pin the shared library version in project docs. Keep generated styles in the project so builds do not depend on a personal absolute path.
 
 See the shared library's `docs/standard.md` and `docs/integration.md` for token meanings and version upgrade/rollback details.
