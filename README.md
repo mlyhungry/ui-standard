@@ -12,7 +12,7 @@
 
 - `tokens/`：唯一参数源。
 - `scripts/build.mjs`：从参数生成 CSS 和 WXSS tokens 与通用辅助类。
-- `scripts/scan-styles.mjs`：盘点固定字号、行高、语义字重、颜色、控件高度及重复强制覆盖；默认报告模式，`--strict` 用于完成迁移后的门禁。
+- `scripts/scan-styles.mjs`：盘点固定字号、行高、语义字重、颜色、控件高度及重复强制覆盖；默认报告模式。存量迁移可保存报告为基线，再用 `--baseline <report.json> --strict` 阻止新增违规。
 - `scripts/init-project.mjs`：识别 Vue、React、Svelte 或微信小程序，复制本地适配并记录固定版本；未识别的纯后端项目跳过。
 - `skills/unified-ui/SKILL.md`：个人可发现技能源。
 - `styles/`：生成的分层样式。
