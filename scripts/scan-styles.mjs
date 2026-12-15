@@ -18,7 +18,8 @@ const patterns=[
 ];
 const totals=Object.fromEntries(patterns.map(([name])=>[name,0]));
 const violations=[];
-for(const file of files){const source=await readFile(file,'utf8');const lines=source.split(/\r?\n/);for(const [kind,re] of patterns){for(let i=0;i<lines.length;i++){if(lines[i].includes('ui-standard-exempt'))continue;for(const match of lines[i].matchAll(re)){totals[kind]++;violations.push({file:relative(root,file).replaceAll('\\','/'),line:i+1,kind,value:match[0],excerpt:lines[i].trim().slice(0,200)});}}}}
+for(const file of files){const source=await readFile(file,'utf8');const lines=source.split(/\r?\n/);for(const [kind,re] of patterns){for(let i=0;i<lines.length;i++){if(lines[i].includes('ui-standard-exempt')||lines[i-1]?.includes('ui-standard-exempt'))continue;for(const match of lines[i].matchAll(re)){totals[kind]++;violations.push({file:relative(root,file).replaceAll('\\','/'),line:i+1,kind,value:match[0],excerpt:lines[i].trim().slice(0,200)});}}}
+  const selectors=new Map();for(const match of source.matchAll(/([^{}]+)\{([^{}]*)\}/g)){if(!match[2].includes('!important'))continue;const selector=match[1].trim().split(',').map((part)=>part.trim()).join(', ');if(selectors.has(selector)){const line=source.slice(0,match.index).split(/\r?\n/).length;totals['duplicate-important-selector']=(totals['duplicate-important-selector']||0)+1;violations.push({file:relative(root,file).replaceAll('\\','/'),line,kind:'duplicate-important-selector',value:selector,excerpt:match[2].trim().slice(0,200)});}else selectors.set(selector,true);}}
 const report={root,scannedFiles:files.length,totals,violations};
 console.log(JSON.stringify(report,null,2));
 if(strict&&violations.length)process.exitCode=1;
