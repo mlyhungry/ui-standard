@@ -1,5 +1,95 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI Standard V1.0 展示</title><link rel="stylesheet" href="../styles/tokens.css"><link rel="stylesheet" href="../styles/web.css"><link rel="stylesheet" href="../styles/element-plus.css"><style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#172b2c;font:14px/1.3 "Microsoft YaHei",sans-serif}.wrap{max-width:1180px;margin:auto;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.card{background:#fff;border:1px solid #dce6e5;border-radius:8px;padding:12px;min-width:0}.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}.swatches{display:flex;flex-wrap:wrap;gap:8px}.swatch{padding:10px;border-radius:4px}.btn{border:0;border-radius:6px;background:#0b625b;color:white;padding:0 12px;min-height:28px;cursor:pointer}.btn:hover{background:#0d756c}.btn:active{background:#084d48}.btn:focus-visible,input:focus-visible{outline:2px solid #0b625b;outline-offset:2px}.btn.secondary{border:1px solid #dce6e5;background:white;color:#172b2c}.btn:disabled{background:#e9eeee;color:#899b99}.input{min-height:28px;padding:0 8px;border:1px solid #dce6e5;border-radius:6px}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:4px;border-bottom:1px solid #e7eeed;min-height:30px}.table th{background:#f5f8f8}.long{max-width:320px;overflow-wrap:anywhere}.dialog{padding:14px;border:1px solid #dce6e5;border-radius:10px;box-shadow:0 8px 28px #172b2c20}.phone{max-width:375px;border:1px solid #dce6e5;border-radius:20px;padding:12px;margin:auto}@media(max-width:480px){.wrap{padding:12px}.grid{grid-template-columns:1fr}}
-</style><body><main class="wrap ui-standard"><h1>统一界面规范 <small>V1.0</small></h1><p>标准字号、大字版、行高、控件和状态对照。</p><section class="grid"><article class="card"><h2>十档字号</h2><div id="fonts"></div></article><article class="card"><h2>三档字重与行高</h2><div class="row">400 常规　<span style="font-weight:500">500 中等</span>　<strong>600 半粗</strong>　<b>700 粗体</b></div><div id="lines"></div><h3>六种组合</h3><div id="combos"></div></article><article class="card"><h2>控件和按钮状态</h2><div class="row"><button class="btn">主要操作</button><button class="btn secondary">次要操作</button><button class="btn" disabled>不可用</button></div><div class="row"><input class="input" placeholder="输入关键字"><input class="input" type="date"></div><p>字号由字号×2+4 计算高度，表格行字号×2+6。</p></article><article class="card"><h2>颜色与间距</h2><div class="swatches"><span class="swatch" style="background:#e6f2ef">选中</span><span class="swatch" style="background:#dbeafe;color:#1d4ed8">处理中</span><span class="swatch" style="background:#eaf7f0;color:#23764f">成功</span><span class="swatch" style="background:#fef3c7;color:#854d0e">警告</span><span class="swatch" style="background:#fde8e7;color:#a12531">错误</span></div><p>间距：0 · 2 · 4 · 6 · 8 · 10 · 12 · 16px</p></article><article class="card"><h2>表格与长内容</h2><div style="overflow:auto"><table class="table"><thead><tr><th>案号</th><th>说明</th><th>操作</th></tr></thead><tbody><tr><td>（2026）测试案号-001</td><td class="long">较长的企业名称与说明文字自然换行，验证窄屏内容可达。</td><td><button class="btn secondary">查看详情</button></td></tr></tbody></table></div><div class="row"><span>待处理</span><span style="color:#1d4ed8">同步中</span><span style="color:#23764f">已完成</span><span style="color:#854d0e">需核对</span><span style="color:#a12531">失败</span></div></article><article class="card"><h2>弹窗/抽屉和手机预览</h2><div class="dialog">标题与正文<div class="row"><button class="btn secondary">取消</button><button class="btn">确认</button></div></div><div class="phone" style="margin-top:12px"><b>移动视图</b><p class="long">长案名自然换行，卡片在窄屏下保持可读和可操作。</p><button class="btn">打开</button></div></article></section></main><script>
-const fs=Array.from({length:10},(_,i)=>`<p style="font-size:var(--ui-font-${i+1})">font${i+1}: ${11+i}px / 大字版 ${12+i}px</p>`).join('');document.querySelector('#fonts').innerHTML=fs;document.querySelector('#lines').innerHTML=['compact','standard','relaxed'].map((n,i)=>`<p style="line-height:var(--ui-line-${n})">${['紧凑 1.2','标准 1.3','宽松 1.5'][i]}：两行文字展示行高效果<br>第二行示例文本</p>`).join('');document.querySelector('#combos').innerHTML=['标准','大字'].flatMap((size,si)=>['1.2','1.3','1.5'].map((lh,li)=>`<p style="font-size:${11+li+(si?1:0)}px;line-height:${lh}">${size}版 · 行高 ${lh}：标题 / 正文</p>`)).join('');
-</script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI Standard V1.0 展示</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/web.css">
+<link rel="stylesheet" href="../styles/element-plus.css">
+<style>
+*{box-sizing:border-box}
+:root{--demo-offset:0px;--demo-control-offset:0px;--demo-row-offset:0px;--ui-line-height:1.2}
+:root[data-size="large"]{--demo-offset:1px;--demo-control-offset:2px;--demo-row-offset:2px}
+:root[data-line="standard"]{--ui-line-height:1.3}
+:root[data-line="relaxed"]{--ui-line-height:1.5}
+body{margin:0;background:#f3f6f6;color:#172b2c;font:14px/1.3 "Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #dce6e5;border-radius:8px;padding:12px;min-width:0}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.swatch{padding:10px;border-radius:4px}
+.btn{border:0;border-radius:6px;background:#0b625b;color:white;padding:0 12px;min-height:calc(var(--ui-control-2) + var(--demo-control-offset));cursor:pointer}
+.btn:hover{background:#0d756c}.btn:active{background:#084d48}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #0b625b;outline-offset:2px}
+.btn.secondary{border:1px solid #dce6e5;background:white;color:#172b2c}
+.btn:disabled{background:#e9eeee;color:#899b99}
+.input{min-height:calc(var(--ui-control-2) + var(--demo-control-offset));padding:0 8px;border:1px solid #dce6e5;border-radius:6px}
+.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:4px;border-bottom:1px solid #e7eeed;min-height:calc(var(--ui-row-2) + var(--demo-row-offset))}
+.table th{background:#f5f8f8}
+.long{max-width:320px;overflow-wrap:anywhere}
+.dialog{padding:14px;border:1px solid #dce6e5;border-radius:10px;box-shadow:0 8px 28px #172b2c20}
+.phone{max-width:375px;border:1px solid #dce6e5;border-radius:20px;padding:12px;margin:auto}
+label{display:flex;align-items:center;gap:6px}
+select{min-height:28px;border:1px solid #dce6e5;border-radius:6px;background:white;padding:0 8px}
+.font-list p{margin:5px 0;font-size:calc(var(--ui-font-2) + var(--demo-offset))}
+.preview-copy{font-size:calc(var(--ui-font-2) + var(--demo-offset));line-height:var(--ui-line-height)}
+.combo-buttons button[aria-pressed="true"]{outline:2px solid #0b625b;outline-offset:1px}
+@media(max-width:480px){.wrap{padding:12px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap ui-standard">
+<h1>统一界面规范 <small>V1.0</small></h1>
+<p>选择字号和行高，检查正文、控件、表格行及六种组合的即时变化。</p>
+<section class="card">
+<div class="row">
+<label>字号 <select id="size"><option value="standard">标准版</option><option value="large">大字版</option></select></label>
+<label>行高 <select id="line"><option value="compact">紧凑 1.2</option><option value="standard">标准 1.3</option><option value="relaxed">宽松 1.5</option></select></label>
+<strong id="active-label" aria-live="polite"></strong>
+</div>
+<div class="row combo-buttons" id="combos"></div>
+<div class="row"><span class="preview-copy">正文预览：字号随大字版加 1px，行高按所选倍数变化。较长说明可自然换行并保持易读。</span></div>
+<div class="row"><button class="btn">主要操作</button><button class="btn secondary">次要操作</button><button class="btn" disabled>不可用</button><input class="input" placeholder="输入关键字"><input class="input" type="date"></div>
+<div style="overflow:auto"><table class="table"><thead><tr><th>字号档位</th><th>表格行高度</th><th>说明</th></tr></thead><tbody><tr><td id="font-label"></td><td id="row-label"></td><td class="long">表格行高度根据当前字号同步调整，长内容允许自然换行。</td></tr></tbody></table></div>
+</section>
+<section class="grid" style="margin-top:12px">
+<article class="card"><h2>十档字号</h2><div id="fonts" class="font-list"></div></article>
+<article class="card"><h2>三档字重与行高</h2><div class="row"><span style="font-weight:400">400 常规</span><strong style="font-weight:600">600 半粗</strong><b style="font-weight:700">700 粗体</b></div><p style="line-height:1.2">紧凑 1.2 · 两行示例<br>第二行文本</p><p style="line-height:1.3">标准 1.3 · 两行示例<br>第二行文本</p><p style="line-height:1.5">宽松 1.5 · 两行示例<br>第二行文本</p></article>
+<article class="card"><h2>颜色与间距</h2><div class="swatches"><span class="swatch" style="background:#e6f2ef">选中</span><span class="swatch" style="background:#dbeafe;color:#1d4ed8">处理中</span><span class="swatch" style="background:#eaf7f0;color:#23764f">成功</span><span class="swatch" style="background:#fef3c7;color:#854d0e">警告</span><span class="swatch" style="background:#fde8e7;color:#a12531">错误</span></div><p>间距：0 · 2 · 4 · 6 · 8 · 10 · 12 · 16px</p></article>
+<article class="card"><h2>弹窗、抽屉与手机预览</h2><div class="dialog">标题与正文<div class="row"><button class="btn secondary">取消</button><button class="btn">确认</button></div></div><div class="phone" style="margin-top:12px"><b>移动视图</b><p class="long">长案名自然换行，卡片在窄屏下保持可读和可操作。</p><button class="btn">打开</button></div></article>
+</section>
+</main>
+<script>
+const root=document.documentElement;
+const size=document.querySelector("#size");
+const line=document.querySelector("#line");
+const combos=document.querySelector("#combos");
+const lineRatios={compact:"1.2",standard:"1.3",relaxed:"1.5"};
+function apply(){
+  root.dataset.size=size.value;
+  root.dataset.line=line.value;
+  const large=size.value==="large";
+  const offset=large?1:0;
+  const font=12+offset;
+  const control=font*2+4;
+  const row=font*2+6;
+  document.querySelector("#active-label").textContent=(large?"大字版":"标准版")+" · 行高 "+lineRatios[line.value];
+  document.querySelector("#font-label").textContent=font+"px";
+  document.querySelector("#row-label").textContent=row+"px";
+}
+const options=[["standard","compact","标准 · 1.2"],["standard","standard","标准 · 1.3"],["standard","relaxed","标准 · 1.5"],["large","compact","大字 · 1.2"],["large","standard","大字 · 1.3"],["large","relaxed","大字 · 1.5"]];
+for(const item of options){
+  const button=document.createElement("button");
+  button.type="button";
+  button.textContent=item[2];
+  button.addEventListener("click",()=>{size.value=item[0];line.value=item[1];apply()});
+  combos.append(button);
+}
+for(const control of [size,line])control.addEventListener("change",apply);
+document.querySelector("#fonts").innerHTML=Array.from({length:10},(_,i)=>"<p style='font-size:calc(var(--ui-font-"+(i+1)+") + var(--demo-offset))'>font"+(i+1)+": "+(11+i)+"px / 大字版 "+(12+i)+"px</p>").join("");
+apply();
+</script>
+</body>
+</html>
