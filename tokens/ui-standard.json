@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "font": {
+    "standard": [11,12,13,14,15,16,17,18,19,20],
+    "largeOffset": 1,
+    "weights": {"regular":400,"medium":500,"semibold":600,"strong":700},
+    "lineHeights": {"compact":1.2,"standard":1.3,"relaxed":1.5}
+  },
+  "sizing": {"control": {"multiplier":2,"addition":4}, "tableRow":{"multiplier":2,"addition":6}},
+  "spacing": [0,2,4,6,8,10,12,16],
+  "radius": {"tag":4,"control":6,"panel":8,"dialog":10},
+  "colors": {
+    "text":"#172B2C","muted":"#526765","link":"#0B625B","brand":"#0B625B",
+    "canvas":"#F3F6F6","surface":"#FFFFFF","tableHead":"#F5F8F8","selected":"#E6F2EF",
+    "border":"#DCE6E5","divider":"#E7EEED","focus":"#0B625B",
+    "primaryHover":"#0D756C","primaryPressed":"#084D48","danger":"#A12531",
+    "status":{"idle":{"fg":"#526765","bg":"#F0F3F3"},"progress":{"fg":"#1D4ED8","bg":"#DBEAFE"},"success":{"fg":"#23764F","bg":"#EAF7F0"},"warning":{"fg":"#854D0E","bg":"#FEF3C7"},"error":{"fg":"#A12531","bg":"#FDE8E7"}}
+  }
+}
