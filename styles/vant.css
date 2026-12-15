@@ -1,0 +1,10 @@
+/* Vant CSS variables are scoped by the project root class. */
+.ui-standard {
+  --van-font-size-md: var(--ui-font-size);
+  --van-cell-font-size: var(--ui-font-size);
+  --van-button-normal-font-size: var(--ui-font-size);
+  --van-field-input-text-color: var(--ui-color-text);
+  --van-primary-color: var(--ui-brand);
+  --van-border-color: var(--ui-color-border);
+}
+.ui-standard :where(.van-button,.van-field__control,.van-cell) { line-height: var(--ui-line-height); }

@@ -1,0 +1,10 @@
+/* 引入 web.css 后加载本文件，统一 Element Plus 字号和控件高度。 */
+.ui-standard {
+  --el-color-primary: var(--ui-brand);
+  --el-font-size-base: var(--ui-font-size);
+  --el-component-size: var(--ui-control-height);
+  --el-component-size-small: var(--ui-control-height);
+  --el-component-size-large: var(--ui-control-height);
+  --el-border-radius-base: 6px;
+  --el-border-color: var(--ui-color-border);
+}

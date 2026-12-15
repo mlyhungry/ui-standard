@@ -1,0 +1,11 @@
+/* 微信小程序适配。请在 app.wxss 中引入，并由页面根节点定义字号/行高。 */
+page {
+  --ui-font-size: var(--ui-font-4);
+  --ui-line-height: var(--ui-line-relaxed);
+  --ui-control-height: var(--ui-control-4);
+  --ui-table-row-height: var(--ui-row-4);
+  --ui-brand: #0B625B;
+  color: var(--ui-color-text);
+}
+.ui-control { box-sizing: border-box; min-height: var(--ui-control-height); }
+.ui-table-row { box-sizing: border-box; min-height: var(--ui-table-row-height); padding: 2px 4px; }
