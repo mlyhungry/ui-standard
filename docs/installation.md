@@ -1,6 +1,6 @@
 # 安装与恢复
 
-UI Standard 本地库目录：`W:\vscode_space\ui-standard`。当前版本 `1.0.0`。本仓库是参数、样式、技能和工具的唯一维护源。
+将 [UI Standard 仓库](https://github.com/mlyhungry/ui-standard) 克隆到本机，检出项目约定的版本或提交。本仓库是参数、样式、技能和工具的维护源。
 
 ## 安装技能
 

@@ -33,10 +33,8 @@ node scripts/init-project.mjs <new-project-root>
 
 ## 版本记录
 
-### 1.0.0
-
-建立标准字号、行高、控件与表格公式、紧凑间距、基础颜色状态参数。
+详见 [CHANGELOG.md](./CHANGELOG.md)。
 
 ## 安装与新项目接入
 
-将 `skills/unified-ui/SKILL.md` 复制到 Codex 用户技能目录的 `unified-ui/SKILL.md`。新建含界面的项目自动识别技术栈，读取对应适配并固定版本；纯后端任务不初始化界面规范。已有项目先遵循项目约定并逐步迁移。技能文件在本库版本管理，恢复新电脑时从该目录安装。
+将 `skills/unified-ui/SKILL.md` 复制到 Codex 用户技能目录的 `unified-ui/SKILL.md`。新建含界面的项目自动识别技术栈，读取对应适配并固定版本；纯后端任务不初始化界面规范。已有项目先遵循项目约定并逐步迁移。技能文件在本库版本管理，恢复新电脑时从该目录安装。详见 [安装与恢复](./docs/installation.md) 和 [接入示例](./examples/integration.md)。

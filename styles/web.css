@@ -1,10 +1,10 @@
 /* 通用网页适配；项目入口应在本文件后覆盖品牌与业务语义。 */
 :root {
-  --ui-font-size: var(--ui-font-2);
+  --ui-font-size: calc(var(--ui-font-2) + var(--ui-font-offset, 0px));
   --ui-line-height: var(--ui-line-compact);
   --ui-control-height: var(--ui-control-2);
   --ui-table-row-height: var(--ui-row-2);
-  --ui-brand: #0B625B;
+  --ui-brand: var(--ui-color-brand);
 }
 .ui-standard { color: var(--ui-color-text); font-size: var(--ui-font-size); line-height: var(--ui-line-height); }
 .ui-standard :where(button,input,select) { box-sizing: border-box; min-height: var(--ui-control-height); font: inherit; }

@@ -1,6 +1,6 @@
 # 引入、升级与恢复
 
-复制本库的 `styles/` 和 `scripts/preferences.mjs` 到项目受版本控制的目录，记录 `ui-standard@1.0.0`。运行 `node scripts/build.mjs` 生成 tokens。网页分别按需引入 `tokens.css`、`web.css` 和组件库适配；小程序在 `app.wxss` 引入 tokens 与 `miniprogram.wxss`。品牌和端侧默认值在项目入口配置。
+从固定版本运行 `node scripts/init-project.mjs <project-root>`，将适配文件和偏好模块纳入项目版本控制。网页依次引入 `tokens.css`、`web.css` 及对应组件库适配。小程序在 `app.wxss` 依次引入 `tokens.wxss`、`miniprogram.wxss`。品牌和端侧默认值在项目入口配置。具体写法见 [接入示例](../examples/integration.md)。
 
 升级时先阅读版本记录，更新库文件，检查生成差异并跑项目端构建。回退时恢复上一个固定版本的生成 CSS 与偏好模块。首次接入无需网络或个人绝对路径。
 
